@@ -344,6 +344,9 @@
     "could_not_find_charger": {
       "message": "Could not find charger with id: {charger_id}."
     },
+    "could_not_find_circuit": {
+      "message": "Could not find circuit with id: {circuit_id}."
+    },
     "could_not_find_device_id": {
       "message": "Could not find device with device_id: {device_id}."
     },
