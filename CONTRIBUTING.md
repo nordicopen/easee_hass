@@ -34,3 +34,15 @@ If you want to report an issue, please [create an issue](https://github.com/home
 - State clearly if AI has been used in preparation of the PR.
 - Contributions made by autonomous agents are not accepted.
 - Don't use AI to answer questions from the reviewers or maintainers.
+
+## Translation
+
+We are using [Lokalise](https://lokalise.com/login/) to handle submission of translations. They provide us with an amazing platform that is easy to use and maintain.
+
+To help out with the translation of the Easee integration [click here](https://app.lokalise.com/public/3637181265197452b3dc34.70096810/). If you are asked to login it is normally easiest to use "Log in with GitHub".
+
+If you want to add a new language, please open an issue here in this repo.
+
+The translations are pulled when a new release of the integration is prepared. So you must wait until there is a new release until your look for your updates.
+
+If you want to add new elements that needs translation you should enter them in custom_components/easee_hass/strings.json and submit a PR. The new keys will appear in Lokalise when the PR is merged.
