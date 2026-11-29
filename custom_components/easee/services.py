@@ -364,7 +364,7 @@ async def charger_execute_service(call: ServiceCall) -> None:
     charger = await _async_get_charger(call)
     enable = call.data[ATTR_ENABLE]
 
-    _LOGGER.debug("execute_service: %s %s", str(call.service), str(call.data))
+    _LOGGER.debug("execute_service: %s %s", call.service, str(call.data))
 
     function_name = SERVICE_MAP[call.service]
     function_call = getattr(charger, function_name["function_call"])
@@ -373,8 +373,8 @@ async def charger_execute_service(call: ServiceCall) -> None:
     except BadRequestException as ex:
         _LOGGER.debug(
             "Bad request: [%s] - Invalid parameters or command not allowed now: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -383,8 +383,8 @@ async def charger_execute_service(call: ServiceCall) -> None:
     except ForbiddenServiceException as ex:
         _LOGGER.debug(
             "Forbidden : [%s] - Check your access privileges: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -393,7 +393,7 @@ async def charger_execute_service(call: ServiceCall) -> None:
     except Exception as ex:
         _LOGGER.debug(
             "Failed to execute service: %s with data %s",
-            str(call.service),
+            call.service,
             str(call.data),
         )
         raise HomeAssistantError(
@@ -423,8 +423,8 @@ async def charger_execute_action_command(call: ServiceCall) -> None:
     except BadRequestException as ex:
         _LOGGER.debug(
             "Bad request: [%s] - Invalid parameters or command not allowed now: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -433,8 +433,8 @@ async def charger_execute_action_command(call: ServiceCall) -> None:
     except ForbiddenServiceException as ex:
         _LOGGER.debug(
             "Forbidden : [%s] - Check your access privileges: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -443,7 +443,7 @@ async def charger_execute_action_command(call: ServiceCall) -> None:
     except Exception as ex:
         _LOGGER.debug(
             "Failed to execute service: %s with data %s",
-            str(call.service),
+            call.service,
             str(call.data),
         )
         raise HomeAssistantError(
@@ -471,8 +471,8 @@ async def charger_execute_set_phase_mode(call: ServiceCall) -> None:
     except BadRequestException as ex:
         _LOGGER.debug(
             "Bad request: [%s] - Invalid parameters or command not allowed now: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -481,8 +481,8 @@ async def charger_execute_set_phase_mode(call: ServiceCall) -> None:
     except ForbiddenServiceException as ex:
         _LOGGER.debug(
             "Forbidden : [%s] - Check your access privileges: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -491,7 +491,7 @@ async def charger_execute_set_phase_mode(call: ServiceCall) -> None:
     except Exception as ex:
         _LOGGER.debug(
             "Failed to execute service: %s with data %s",
-            str(call.service),
+            call.service,
             str(call.data),
         )
         raise HomeAssistantError(
@@ -511,7 +511,7 @@ async def charger_set_schedule(call: ServiceCall) -> None:
     current = call.data.get(ATTR_SET_CURRENT)
     if current is None:
         current = 32
-    _LOGGER.debug("execute_service: %s %s", str(call.service), str(call.data))
+    _LOGGER.debug("execute_service: %s %s", call.service, str(call.data))
 
     function_name = SERVICE_MAP[call.service]
     function_call = getattr(charger, function_name["function_call"])
@@ -527,8 +527,8 @@ async def charger_set_schedule(call: ServiceCall) -> None:
     except BadRequestException as ex:
         _LOGGER.debug(
             "Bad request: [%s] - Invalid parameters or command not allowed now: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -537,8 +537,8 @@ async def charger_set_schedule(call: ServiceCall) -> None:
     except ForbiddenServiceException as ex:
         _LOGGER.debug(
             "Forbidden : [%s] - Check your access privileges: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -547,7 +547,7 @@ async def charger_set_schedule(call: ServiceCall) -> None:
     except Exception as ex:
         _LOGGER.debug(
             "Failed to execute service: %s with data %s",
-            str(call.service),
+            call.service,
             str(call.data),
         )
         raise HomeAssistantError(
@@ -566,7 +566,7 @@ async def charger_set_weekly_schedule(call: ServiceCall) -> None:
         current = 32
     day: int = WEEKDAYS[call.data[ATTR_CHARGEPLAN_DAY]]
 
-    _LOGGER.debug("execute_service: %s %s", str(call.service), str(call.data))
+    _LOGGER.debug("execute_service: %s %s", call.service, str(call.data))
 
     function_name = SERVICE_MAP[call.service]
     function_call = getattr(charger, function_name["function_call"])
@@ -602,8 +602,8 @@ async def charger_set_weekly_schedule(call: ServiceCall) -> None:
     except BadRequestException as ex:
         _LOGGER.debug(
             "Bad request: [%s] - Invalid parameters or command not allowed now: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -612,8 +612,8 @@ async def charger_set_weekly_schedule(call: ServiceCall) -> None:
     except ForbiddenServiceException as ex:
         _LOGGER.debug(
             "Forbidden : [%s] - Check your access privileges: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -622,7 +622,7 @@ async def charger_set_weekly_schedule(call: ServiceCall) -> None:
     except Exception as ex:
         _LOGGER.debug(
             "Failed to execute service: %s with data %s",
-            str(call.service),
+            call.service,
             str(call.data),
         )
         raise HomeAssistantError(
@@ -641,7 +641,7 @@ async def circuit_execute_set_current(call: ServiceCall) -> None:
 
     time_to_live = call.data.get(ATTR_TTL)
 
-    _LOGGER.debug("Execute_service: %s %s", str(call.service), str(call.data))
+    _LOGGER.debug("Execute_service: %s %s", call.service, str(call.data))
 
     function_name = SERVICE_MAP[call.service]
     compare = function_name["compare_currents"]
@@ -667,8 +667,8 @@ async def circuit_execute_set_current(call: ServiceCall) -> None:
         except BadRequestException as ex:
             _LOGGER.debug(
                 "Bad request: [%s] - Invalid parameters or command not allowed now: %s",
-                str(call.service),
-                ex,
+                call.service,
+                ex.message,
             )
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
@@ -677,8 +677,8 @@ async def circuit_execute_set_current(call: ServiceCall) -> None:
         except ForbiddenServiceException as ex:
             _LOGGER.debug(
                 "Forbidden : [%s] - Check your access privileges: %s",
-                str(call.service),
-                ex,
+                call.service,
+                ex.message,
             )
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
@@ -687,7 +687,7 @@ async def circuit_execute_set_current(call: ServiceCall) -> None:
         except Exception as ex:
             _LOGGER.debug(
                 "Failed to execute service: %s with data %s",
-                str(call.service),
+                call.service,
                 str(call.data),
             )
             raise HomeAssistantError(
@@ -714,7 +714,7 @@ async def charger_execute_set_current(call: ServiceCall) -> None:
     current = call.data.get(ATTR_SET_CURRENT)
     time_to_live = call.data.get(ATTR_TTL)
 
-    _LOGGER.debug("Execute_service: %s %s", str(call.service), str(call.data))
+    _LOGGER.debug("Execute_service: %s %s", call.service, str(call.data))
 
     function_name = SERVICE_MAP[call.service]
     compare = function_name["compare_currents"]
@@ -737,8 +737,8 @@ async def charger_execute_set_current(call: ServiceCall) -> None:
     except BadRequestException as ex:
         _LOGGER.debug(
             "Bad request: [%s] - Invalid parameters or command not allowed now: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -747,8 +747,8 @@ async def charger_execute_set_current(call: ServiceCall) -> None:
     except ForbiddenServiceException as ex:
         _LOGGER.debug(
             "Forbidden : [%s] - Check your access privileges: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -757,7 +757,7 @@ async def charger_execute_set_current(call: ServiceCall) -> None:
     except Exception as ex:
         _LOGGER.debug(
             "Failed to execute service: %s with data %s",
-            str(call.service),
+            call.service,
             str(call.data),
         )
         raise HomeAssistantError(
@@ -778,7 +778,7 @@ async def charger_execute_set_current_3(call: ServiceCall) -> None:
     current_p2 = call.data.get(ATTR_SET_CURRENTP2)
     current_p3 = call.data.get(ATTR_SET_CURRENTP3)
 
-    _LOGGER.debug("Execute_service: %s %s", str(call.service), str(call.data))
+    _LOGGER.debug("Execute_service: %s %s", call.service, str(call.data))
 
     function_name = SERVICE_MAP[call.service]
     compare = function_name["compare_currents"]
@@ -798,8 +798,8 @@ async def charger_execute_set_current_3(call: ServiceCall) -> None:
     except BadRequestException as ex:
         _LOGGER.debug(
             "Bad request: [%s] - Invalid parameters or command not allowed now: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -808,8 +808,8 @@ async def charger_execute_set_current_3(call: ServiceCall) -> None:
     except ForbiddenServiceException as ex:
         _LOGGER.debug(
             "Forbidden : [%s] - Check your access privileges: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -818,7 +818,7 @@ async def charger_execute_set_current_3(call: ServiceCall) -> None:
     except Exception as ex:
         _LOGGER.debug(
             "Failed to execute service: %s with data %s",
-            str(call.service),
+            call.service,
             str(call.data),
         )
         raise HomeAssistantError(
@@ -835,7 +835,7 @@ async def charger_execute_set_charging_cost(call: ServiceCall) -> None:
     vat = call.data.get(ATTR_COST_VAT)
     controller = call.hass.data[DOMAIN]["controller"]
 
-    _LOGGER.debug("execute_service: %s %s", str(call.service), str(call.data))
+    _LOGGER.debug("execute_service: %s %s", call.service, str(call.data))
 
     function_name = SERVICE_MAP[call.service]
     function_call = getattr(charger.site, function_name["function_call"])
@@ -846,8 +846,8 @@ async def charger_execute_set_charging_cost(call: ServiceCall) -> None:
     except BadRequestException as ex:
         _LOGGER.debug(
             "Bad request: [%s] - Invalid parameters or command not allowed now: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -856,8 +856,8 @@ async def charger_execute_set_charging_cost(call: ServiceCall) -> None:
     except ForbiddenServiceException as ex:
         _LOGGER.debug(
             "Forbidden : [%s] - Check your access privileges: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -866,7 +866,7 @@ async def charger_execute_set_charging_cost(call: ServiceCall) -> None:
     except Exception as ex:
         _LOGGER.debug(
             "Failed to execute service: %s with data %s",
-            str(call.service),
+            call.service,
             str(call.data),
         )
         raise HomeAssistantError(
@@ -884,7 +884,7 @@ async def equalizer_execute_set_surplus_charging(call: ServiceCall) -> None:
     enabled = call.data[ATTR_ENABLE]
     current = call.data[ATTR_SET_CURRENT]
 
-    _LOGGER.debug("execute_service: %s %s", str(call.service), str(call.data))
+    _LOGGER.debug("execute_service: %s %s", call.service, str(call.data))
 
     function_name = SERVICE_MAP[call.service]
     function_call = getattr(equalizer, function_name["function_call"])
@@ -893,8 +893,8 @@ async def equalizer_execute_set_surplus_charging(call: ServiceCall) -> None:
     except BadRequestException as ex:
         _LOGGER.debug(
             "Bad request: [%s] - Invalid parameters or command not allowed now: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -903,8 +903,8 @@ async def equalizer_execute_set_surplus_charging(call: ServiceCall) -> None:
     except ForbiddenServiceException as ex:
         _LOGGER.debug(
             "Forbidden : [%s] - Check your access privileges: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -913,7 +913,7 @@ async def equalizer_execute_set_surplus_charging(call: ServiceCall) -> None:
     except Exception as ex:
         _LOGGER.debug(
             "Failed to execute service: %s with data %s",
-            str(call.service),
+            call.service,
             str(call.data),
         )
         raise HomeAssistantError(
@@ -930,7 +930,7 @@ async def equalizer_execute_set_max_continuous_current(call: ServiceCall) -> Non
     equalizer = await _async_get_equalizer(call)
     current = call.data[ATTR_SET_CURRENT]
 
-    _LOGGER.debug("execute_service: %s %s", str(call.service), str(call.data))
+    _LOGGER.debug("execute_service: %s %s", call.service, str(call.data))
 
     function_name = SERVICE_MAP[call.service]
     function_call = getattr(equalizer, function_name["function_call"])
@@ -939,8 +939,8 @@ async def equalizer_execute_set_max_continuous_current(call: ServiceCall) -> Non
     except BadRequestException as ex:
         _LOGGER.debug(
             "Bad request: [%s] - Invalid parameters or command not allowed now: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -949,8 +949,8 @@ async def equalizer_execute_set_max_continuous_current(call: ServiceCall) -> Non
     except ForbiddenServiceException as ex:
         _LOGGER.debug(
             "Forbidden : [%s] - Check your access privileges: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -959,7 +959,7 @@ async def equalizer_execute_set_max_continuous_current(call: ServiceCall) -> Non
     except Exception as ex:
         _LOGGER.debug(
             "Failed to execute service: %s with data %s",
-            str(call.service),
+            call.service,
             str(call.data),
         )
         raise HomeAssistantError(
@@ -982,8 +982,8 @@ async def charger_execute_set_access(call: ServiceCall) -> None:
     except BadRequestException as ex:
         _LOGGER.debug(
             "Bad request: [%s] - Invalid parameters or command not allowed now: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -992,8 +992,8 @@ async def charger_execute_set_access(call: ServiceCall) -> None:
     except ForbiddenServiceException as ex:
         _LOGGER.debug(
             "Forbidden : [%s] - Check your access privileges: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -1002,7 +1002,7 @@ async def charger_execute_set_access(call: ServiceCall) -> None:
     except Exception as ex:
         _LOGGER.debug(
             "Failed to execute service: %s with data %s",
-            str(call.service),
+            call.service,
             str(call.data),
         )
         raise HomeAssistantError(
@@ -1030,8 +1030,8 @@ async def charger_execute_set_ocpp(call: ServiceCall) -> None:
     except BadRequestException as ex:
         _LOGGER.debug(
             "Bad request: [%s] - Invalid parameters or command not allowed now: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -1040,8 +1040,8 @@ async def charger_execute_set_ocpp(call: ServiceCall) -> None:
     except ForbiddenServiceException as ex:
         _LOGGER.debug(
             "Forbidden : [%s] - Check your access privileges: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -1050,7 +1050,7 @@ async def charger_execute_set_ocpp(call: ServiceCall) -> None:
     except Exception as ex:
         _LOGGER.debug(
             "Failed to execute service: %s with data %s",
-            str(call.service),
+            call.service,
             str(call.data),
         )
         raise HomeAssistantError(
@@ -1079,19 +1079,19 @@ async def charger_execute_set_operator(call: ServiceCall) -> None:
         return
     except BadRequestException as ex:
         # Todo: Is this correct?? Invalid operator (e.g. 0) and same as current operator
-        # causes BadRequestException and stack trace.
+        # causes BadRequestException.
         # In this case this probably means the operator is already set to the same value
         _LOGGER.debug(
             "Bad request: [%s] - Invalid parameters or command not allowed now: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         return
     except ForbiddenServiceException as ex:
         _LOGGER.debug(
             "Forbidden : [%s] - Check your access privileges: %s",
-            str(call.service),
-            ex,
+            call.service,
+            ex.message,
         )
         raise HomeAssistantError(
             translation_domain=DOMAIN,
@@ -1100,7 +1100,7 @@ async def charger_execute_set_operator(call: ServiceCall) -> None:
     except Exception as ex:
         _LOGGER.debug(
             "Failed to execute service: %s with data %s",
-            str(call.service),
+            call.service,
             str(call.data),
         )
         raise HomeAssistantError(
