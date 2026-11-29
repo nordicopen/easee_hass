@@ -105,17 +105,6 @@ $ make lint
 ```
 before pushing your changes.
 
-## Translation
-We are using [Lokalise](https://lokalise.com/login/) to handle submission of translations. They provide us with an amazing platform that is easy to use and maintain.
-
-To help out with the translation of the Easee integration [click here](https://app.lokalise.com/public/3637181265197452b3dc34.70096810/). If you are asked to login it is normally easiest to use "Log in with GitHub".
-
-If you want to add a new language, please open an issue here in this repo.
-
-The translations are pulled when a new release of the integration is prepared. So you must wait until there is a new release until your look for your updates.
-
-If you want to add new elements that needs translation you should enter them in custom_components/easee_hass/strings.json and submit a PR. The new keys will appear in Lokalise when the PR is merged.
-
 ## Attribution, support and cooperation
 
 This project was started by the late Niklas Fondberg, @fondberg. The repository has been inherited by his collaborators.
