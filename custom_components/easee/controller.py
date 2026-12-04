@@ -721,7 +721,7 @@ class Controller:
                 _LOGGER.error("Bad request %s", err)
         except Exception as err:  # pylint: disable=broad-except
             _LOGGER.exception("Unexpected error creating device: %s", err)
-            return None
+            raise ConfigEntryNotReady from err
 
         try:
             self.sites: list[Site] = await self.easee.get_account_products()
