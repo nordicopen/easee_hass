@@ -643,7 +643,7 @@
       },
       "name": "Set surplus charging"
     },
-    "set_max_continuous_limit": {
+    "set_equalizer_max_continuous_limit": {
       "description": "Set Equalizer max continuous limit",
       "fields": {
         "current": {
