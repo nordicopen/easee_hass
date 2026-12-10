@@ -31,7 +31,7 @@
           "password": "Lösenord",
           "username": "Användarnamn"
         },
-        "description": "Ange användarnamn och lösenord för ditt Easee-konto",
+        "description": "Ange användarnamn eller telefonnummer och lösenord för ditt Easee-konto",
         "title": "Anslut till Easee"
       }
     }
@@ -293,7 +293,7 @@
       "pilot_mode": {
         "name": "Pilotläge",
         "state": {
-          "a": "Inget fordon anslutet",
+          "a": "Fordon ej anslutet",
           "b": "Fordon anslutet",
           "c": "Fordonet laddar",
           "d": "Fordonet behöver ventilation",
@@ -610,6 +610,20 @@
         }
       },
       "name": "Ange offlinegräns för krets"
+    },
+    "set_equalizer_max_continuous_limit": {
+      "description": "Ställ in equalizer max kontinuerlig gräns",
+      "fields": {
+        "current": {
+          "description": "Max kontinuerlig gräns (för huvudsäkring)",
+          "name": "Ström"
+        },
+        "device_id": {
+          "description": "Välj enhet som ska styras",
+          "name": "Målenhet"
+        }
+      },
+      "name": "Ställ in max kontinuerlig gräns"
     },
     "set_max_continuous_limit": {
       "description": "Ställ in equalizer max kontinuerlig gräns",
