@@ -791,6 +791,7 @@ async def charger_execute_set_current_3(call: ServiceCall) -> None:
         compare["P1"],
         compare["P2"],
         compare["P3"],
+        None,
     )
     function_call = getattr(charger, function_name["function_call"])
     try:
