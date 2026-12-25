@@ -337,6 +337,29 @@
       }
     }
   },
+  "exceptions": {
+    "bad_request": {
+      "message": "Ogiltig förfrågan: Ej korrekta parametrar eller kommando inte tillåtet."
+    },
+    "could_not_find_charger": {
+      "message": "Kunde inte hitta laddbox med id: {charger_id}."
+    },
+    "could_not_find_circuit": {
+      "message": "Kunde inte hitta krets med id: {circuit_id}."
+    },
+    "could_not_find_device_id": {
+      "message": "Kunde inte hitta enhet med device_id: {device_id}."
+    },
+    "could_not_find_equalizer": {
+      "message": "Kunde inte hitta equalizer med id: {equalizer_id}."
+    },
+    "failed_to_execute_service": {
+      "message": "Kunde inte uföra service."
+    },
+    "forbidden_service": {
+      "message": "Ej tillåten service: Kontrollera dina rättigheter."
+    }
+  },
   "options": {
     "error": {
       "no_sites": "Ingen plats vald"
