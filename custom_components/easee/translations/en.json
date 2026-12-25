@@ -611,6 +611,20 @@
       },
       "name": "Set circuit offline limit"
     },
+    "set_equalizer_max_continuous_limit": {
+      "description": "Set Equalizer max continuous limit",
+      "fields": {
+        "current": {
+          "description": "Max continuous limit (site fuse current)",
+          "name": "Current"
+        },
+        "device_id": {
+          "description": "Select device to be controlled",
+          "name": "Target device"
+        }
+      },
+      "name": "Set max contiuous limit"
+    },
     "set_max_continuous_limit": {
       "description": "Set Equalizer max continuous limit",
       "fields": {
